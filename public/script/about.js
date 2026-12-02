@@ -1,5 +1,5 @@
 const openPopupEl = document.getElementById("openPopup-btn");
-const popupEl = document.getElementById("popup");
+const popupEl = document.getElementById("modal_form_container");
 const closePopupEl = document.getElementById("closePopup");
 let isFormVisible = false;
 
@@ -16,6 +16,3 @@ closePopupEl.addEventListener("click", () => {
   popupEl.style.display = "none";
   openPopupEl.style.display = "block";
 });
-
-// function closePopup() {
-// }

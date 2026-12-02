@@ -12,13 +12,6 @@ import verifyEmail from "../controllers/verifyEmail.controller.js";
 import isSuperAdmin from "../middlewares/protect.middleware.js";
 
 const adminRouter = express.Router();
-// authorize("admin"), protects, isAdmin,
-adminRouter.get(
-  "/dashboard",
-  // protects,
-  // authorize("super_admin", "admin"),
-  dashboard,
-);
 
 // THE USE ONE
 // protects,

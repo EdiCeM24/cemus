@@ -55,19 +55,19 @@
 
           <span class="p-2 md:p-0 mt-1 mb-4">
             <p class=" max-w-[600px] mt-2 text-lg text-slate-300">
-              My expertise lies in web development, where I have had the opportunity to
+              My expertise lies in web & mobile app development, where I have had the opportunity to
               work on many projects and achieved an excellent.
             </p>
           </span>
 
 
           <p class="text-slate-300 text-lg leading-relaxed max-w-xl mt-4 mb-10">
-            I design and develop modern, scalable, and production-ready web applications using React.js, Node.js, Express.js, Django, PostgreSQL, and modern UI technologies.
+            I design and develop modern, scalable, and production-ready web and mobile applications using React.js, React-Native, Node.js, Express.js, Django, PostgreSQL, MongoDB, and modern UI technologies.
           </p>
 
           <div class="flex flex-wrap items-center gap-5">
 
-            <button id="openPopup-btn"  class="bg-cyan-500 hover:bg-cyan-400 transition px-8 py-4 rounded-full text-white font-bold shadow-xl shadow-cyan-500/30">
+            <button id="openPopup-btn"   class="bg-cyan-500 hover:bg-cyan-400 transition px-8 py-4 rounded-full text-white font-bold shadow-xl shadow-cyan-500/30">
               Hire Me
             </button>
 
@@ -219,6 +219,10 @@
         setTimeout(() => {
           modalOpen.style.display = 'none';
         }, 4000)
+      }
+
+      function openPopup() {
+        document.getElementById('modal_form_container').showPopover();
       }
     </script> 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 

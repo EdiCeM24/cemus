@@ -2,11 +2,9 @@ import { Op } from "sequelize";
 import User from "../models/User.model.js";
 import { paginate } from "../utils/pagination.js";
 import { searchQuery } from "../utils/search.js";
-// import sendEmail from "../config/sendEmail.js";
 import moment from "moment";
 import asyncHandler from "../utils/asyncHandler.js";
 import Contact from "../models/contact.model.js";
-import AboutModel from "../models/AboutModel.js";
 import { Sequelize } from "sequelize";
 
 const dashboard = asyncHandler(async (req, res) => {
@@ -25,9 +23,13 @@ const admins = asyncHandler(async (req, res) => {
   try {
     // 1. Validate if ID exists if this route relies on it
     const userId = req.params.id || req.user?.id;
+    const { id } = req.params;
 
     if (userId) {
       return res.status(400).json({ message: "User ID is required" });
+    }
+    if (id) {
+      return res.status(400).json({ message: "Contact ID is required" });
     }
 
     const [
@@ -72,13 +74,18 @@ const admins = asyncHandler(async (req, res) => {
         ],
       }),
       Contact.count(),
-      AboutModel.findAll({
+      Contact.findByPk(id, {
         attributes: [
           "id",
-          [
-            Sequelize.fn("to_char", Sequelize.col("date"), "YYYY-MM-DD"),
-            "formattedDate",
-          ],
+          "name",
+          "email",
+          "phoneNumber",
+          "company",
+          "website",
+          "service",
+          "subject",
+          "message",
+          "budget",
         ],
       }),
     ]);

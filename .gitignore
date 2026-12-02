@@ -37,3 +37,24 @@ Oauth2.txt
 /shell
 shell
 *shell
+# docker-compose.yaml
+# Dockerfile
+.env.development.local
+.env.production.local
+package.json
+package-lock.json
+node_modules/
+dist/
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+dist-ssr
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+DS_Store

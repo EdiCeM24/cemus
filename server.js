@@ -256,19 +256,50 @@ app.get("/download-cv/", (req, res) => {
 // DB AND SERVER
 
 //
-const startServser = async () => {
-  try {
-    await sequelize.authenticate();
-    console.log("PostgreSQL Connected!");
-    await sequelize.sync({ alter: true });
-    console.log("Databse Synchronized!");
-    app.listen(port, () => {
-      console.log(`Server is listening on port 🚀 localhost:${port}`);
-    });
-  } catch (error) {
-    console.log(`Server is not responding: ${error}`);
-    process.exit(1);
+
+const startServer = async (retries = 5, delay = 2000) => {
+  for (let i = 0; i < retries; i++) {
+    try {
+      await sequelize.authenticate();
+      console.log("success Database connected! 🚀");
+
+      await sequelize.sync({ force: true });
+      console.log("success", "Database synchronized.");
+      app.listen(port, () => {
+        console.log(`Server listens on port 🚀 localhost:${port}`);
+      });
+
+      return;
+    } catch (error) {
+      console.error(error);
+      if (
+        error.message.includes("the database system is starting up") &&
+        i < retries - 1
+      ) {
+        console.log(
+          `Database is starting up. Retrying in ${delay / 1000}s... (Attempt ${i + 1}/${retries})`,
+        );
+        await new Promise((res) => setTimeout(res, delay));
+      } else {
+        throw error; // Rethrow if it's a different error or out of retries
+      }
+      // res.status(500).json({ success: false, message: "Database error" });
+      process.exit(1);
+    }
   }
 };
 
-startServser();
+startServer();
+
+// try {
+//   await sequelize.authenticate();
+//   console.log("PostgreSQL Connected!");
+//   await sequelize.sync({ alter: true });
+//   console.log("Databse Synchronized!");
+//   app.listen(port, () => {
+//     console.log(`Server is listening on port 🚀 localhost:${port}`);
+//   });
+// } catch (error) {
+//   console.log(`Server is not responding: ${error}`);
+//   process.exit(1);
+// }

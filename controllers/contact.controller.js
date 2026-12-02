@@ -26,13 +26,23 @@ export const handleContactForm = async (req, res) => {
 export const handleContactLogic = async (req, res) => {
   const transaction = await sequelize.transaction();
   try {
-    let { name, email, website, company, activity, subject, message, service } =
-      req.body;
+    let {
+      name,
+      email,
+      phoneNumber,
+      company,
+      website,
+      subject,
+      message,
+      service,
+      budget,
+    } = req.body;
 
     let budgetType;
 
     name = name?.trim();
     email = email?.trim().toLowerCase();
+    phoneNumber = phoneNumber?.trim();
     website = website?.trim();
     company = company?.trim();
     subject = subject?.trim();
@@ -43,16 +53,17 @@ export const handleContactLogic = async (req, res) => {
       !email ||
       !website ||
       !company ||
-      !activity ||
+      !budget ||
       !subject ||
       !message ||
-      !service
+      !service ||
+      !phoneNumber
     ) {
       req.flash("error_msg", "All fields required!");
       return res.redirect("/api/v1/contacts/contact");
     }
 
-    switch (service) {
+    switch (budget) {
       case "1":
         budgetType = "1000";
         break;
@@ -66,7 +77,10 @@ export const handleContactLogic = async (req, res) => {
         budgetType = "2500";
         break;
       case "5":
-        budgetType = "3000+";
+        budgetType = "3000";
+        break;
+      case "6":
+        budgetType = "4000+";
         break;
       default:
         budgetType = "unknown";
@@ -105,10 +119,11 @@ export const handleContactLogic = async (req, res) => {
         email,
         website,
         company,
-        activity,
+        budget: budgetType,
         subject,
         message,
-        service: budgetType,
+        phoneNumber,
+        service,
       },
       { transaction },
     );

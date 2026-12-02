@@ -4,14 +4,19 @@
     id="getuserBoard"
   >
     <span class=""> User Display Board</span>
-    <div class="">
-      <span class="">Name: <%= user.name %></span>
+    <div class="flex items-center space-x-3 mt-3.5 mb-5">
+      <span class="">Name: <%= user.firstName %></span>
+      <span class="">Name: <%= user.lastName %></span>
+      <span class="">Name: <%= user.username %></span>
       <span class="">Name: <%= user.email %></span>
+      <span class="">Name: <%= user.profile %></span>
     </div>
     <ul class="">
       <li class="">
         <a href="/users/<%= user.id %>" class=""><%= user.name %></a>
-        <button class="" onclick="showUserDetails('<= user.id %>')"></button>
+        <button class="" onclick="showUserDetails('<= user.id %>')">
+          User
+        </button>
       </li>
     </ul>
     <div class="p-4 flex items-center flex-col w-full" id="user-details"></div>

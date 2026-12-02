@@ -8,32 +8,34 @@
      <header class="container mx-auto">
       <%- include('partials/navbar.ejs') %>
     </header>
-    <main class="bg-slate-950 relative">
-      <div class="mt-[5%] left-2 flex items-center justify-evenly flex-col">
-        <section class="">
-          <div class="mt-[5%]">
-          <div class="mb-4 p-2">
-          <span class="flex flex-col items-center justify-center float-end right-5 mb-3">
-            <strong class="text-3xl text-gray-300 font-extrabold font-serif right-5">Marcus Edidiong,</strong>
-            <p class="text-xl text-sky-400 font-semibold font-serif pl-3 w-[300px]">is a creative developer & a skilled designer.</p>
-          </span>
+    <main class="bg-slate-950 relative md:px-10 px-10">
+      <div class="lg:flex flex items-center justify-center px-10">
+        <section class="md:mt-[15%] lg:mt-[7%] mt-[25%] flex items-center flex-col justify-center p-2 ">
+          
+          <div class="py-28">
+            <!-- <div class="mb-4 p-2"> -->
+            <span class="md:flex items-center justify-center lg:float-end right-5 mb-3">
+              <strong class="text-3xl text-gray-300 font-extrabold font-serif right-5">Marcus Edidiong,</strong>
+              <p class="text-xl text-sky-400 font-semibold font-serif pl-3 w-[300px]">is a creative developer & a skilled designer.</p>
+            </span>
 
-          <div class="">
-            <div class="max-w-7xl mx-auto px-6 lg:px-12">
-            
-            <a href="/api/v1/homes/home/#projects" id="projects">
-              <div class="text-center mb-20">
-                <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-5">
-                  A Glimpse into <span class="gradient-text">My Design Process</span>
-                </h2>
+            <div class="p-10 md:mt-3 mt-5">
+              <!-- <div class="max-w-7xl mx-auto px-6 lg:px-12"> -->
+              
+              <a href="/api/v1/homes/home/#projects" id="projects" class="">
+                <div class="text-center justify-center md:mb-10 mb-5 md:whitespace-nowrap p-2">
+                  <h2 class="md:text-4xl lg:text-5xl font-extrabold text-xl text-white mb-5 mt-4">
+                    A Glimpse into <span class="gradient-text">My Design Process</span>
+                  </h2>
 
-                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
-                  Some production-level applications and systems I have designed and developed.
-                </p>
-              </div>
-            </a>
+                  <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    Some production-level applications and systems I have designed and developed.
+                  </p>
+                </div>
+              </a>
+            </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 grid-cols-1 gap-8 md:px-20 lg:px-0 px-0">
 
               <div class="glass rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
                 <img src="/images/Microsoft-Surface-Duo-localhost.png" class="h-56 w-full object-cover" />
@@ -52,7 +54,7 @@
 
 
               <div class="glass rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" class="h-56 w-full object-cover" />
+                <img src="/images/Microsoft-Surface-Duo-localhost.png" class="h-56 w-full object-cover" />
 
                 <div class="p-8">
                   <h3 class="text-2xl text-white font-bold mb-4">E-Commerce App</h3>
@@ -68,7 +70,7 @@
 
 
               <div class="glass rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
-                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" class="h-56 w-full object-cover" />
+                <img src="/images/Microsoft-Surface-Duo-localhost.png" class="h-56 w-full object-cover" />
 
                   <div class="p-8">
                     <h3 class="text-2xl text-white font-bold mb-4">AI Platform</h3>
@@ -85,8 +87,8 @@
               </div>
 
             </div>
-            </div>
           </div>
+          
 
           <!-- Projects -->
           <section id="projects" class="py-28">
@@ -108,12 +110,12 @@
               <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
                 <div class="glass rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
-                  <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop" class="h-56 w-full object-cover" />
+                  <img src="/images/Microsoft-Surface-Duo-localhost.png" class="h-56 w-full object-cover" />
 
                   <div class="p-8">
-                    <h3 class="text-2xl text-white font-bold mb-4">SaaS Dashboard</h3>
+                    <h3 class="text-2xl text-white font-bold mb-4">Expense Tracker App</h3>
                     <p class="text-slate-300 mb-6">
-                      Analytics and subscription management platform with real-time reports.
+                      Analytics and Expense management platform with summary reports.
                     </p>
 
                     <button class="text-cyan-400 font-semibold hover:text-cyan-300">
@@ -124,7 +126,7 @@
 
 
                 <div class="glass rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
-                  <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" class="h-56 w-full object-cover" />
+                  <img src="/images/Microsoft-Surface-Duo-localhost.png" class="h-56 w-full object-cover" />
 
                   <div class="p-8">
                     <h3 class="text-2xl text-white font-bold mb-4">E-Commerce App</h3>
@@ -140,12 +142,12 @@
 
 
                 <div class="glass rounded-3xl overflow-hidden hover:-translate-y-2 transition duration-300">
-                  <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" class="h-56 w-full object-cover" />
+                  <img src="/images/Microsoft-Surface-Duo-localhost.png" class="h-56 w-full object-cover" />
 
                   <div class="p-8">
-                    <h3 class="text-2xl text-white font-bold mb-4">AI Platform</h3>
+                    <h3 class="text-2xl text-white font-bold mb-4">Chat App</h3>
                     <p class="text-slate-300 mb-6">
-                      AI powered productivity application with secure backend architecture.
+                      Chat productivity application with secure backend architecture.
                     </p>
 
                     <button class="text-cyan-400 font-semibold hover:text-cyan-300">

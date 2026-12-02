@@ -20,6 +20,11 @@ const ContactSchema = sequelize.define(
       unique: true,
       allowNull: false,
     },
+    phoneNumber: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
     website: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -29,7 +34,7 @@ const ContactSchema = sequelize.define(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    activity: {
+    service: {
       type: DataTypes.ENUM("freelance", "remote", "on_site"),
       allowNull: false,
     },
@@ -46,7 +51,7 @@ const ContactSchema = sequelize.define(
       defaultValue: false,
       allowNull: true,
     },
-    service: {
+    budget: {
       type: DataTypes.STRING,
       allowNull: false,
     },

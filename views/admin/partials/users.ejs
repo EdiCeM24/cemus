@@ -1,12 +1,16 @@
 <div class="">
   <div class="hidde bg-slate-800 rounded-md flex items-center flex-col w-full py-3 px-5 h-full" id="getAllUsersBoard">
-    <span class="" id="display-board"> Users Display Board</span>
-    <ul class="mb-3 flex items-center">
+    <span class="text-white text-2xl" id="display-board"> Users Display Board</span>
+    <ul class="mb-3 flex items-center gap-x-3 gap-y-3 space-x-3">
       <% users.forEach(user => { %>
-        <li class="flex items-center">
-          <a href="/admin/admin/<%= user.id %>" class="">Name: <%= user.firstName %></a>
-          <button class="" onclick="showUserDetails('<= user.id %>')">View Details</button>
+        <li class="flex items-center gap-x-3 gap-y-3 space-x-3">
+          <a href="/admin/admin/<%= user.id %>" class="text-white text-nowrap text-[15px]">Name: <%= user.firstName %></a>
+          <a href="/admin/admin/<%= user.id %>" class="text-white text-nowrap text-[15px]">Name: <%= user.lastName %></a>
+          <a href="/admin/admin/<%= user.id %>" class="text-white text-nowrap text-[15px]">Name: <%= user.username %></a>
+          <a href="/admin/admin/<%= user.id %>" class="text-white text-nowrap text-[15px]">Name: <%= user.email %></a>
+          <a href="/admin/admin/<%= user.id %>" class="text-white text-nowrap text-[15px]">Name: <%= user.profile %></a>
         </li>
+        <button class="" onclick="showUserDetails('<= user.id %>')">View Details</button>
       <% }) %>
     </ul>
     <div class="p-4 flex items-center flex-col w-full mb-3" id="user-details"></div>

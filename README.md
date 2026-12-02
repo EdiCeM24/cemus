@@ -213,7 +213,7 @@ Production Security Features Included
 
 Recommended Production Improvements
 
-You can later add:
+It will later be added:
 
 Apple OAuth
 LinkedIn OAuth
